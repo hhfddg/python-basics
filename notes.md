@@ -1,0 +1,90 @@
+# Python 学习笔记
+![V](image.png)
+## 速查表：符号与命令
+
+### 一、路径符号
+
+| 符号 | 含义 | 例子 |
+| --- | --- | --- |
+| `.` | 当前目录 | `python .\hello.py` |
+| `..` | 上一级目录 | `cd ..` |
+| `~` | 用户家目录 = `C:\Users\hp` | `cd ~` |
+| `\` | 当前盘符的根 | `cd \` |
+| `C:\` `D:\` | 指定盘符的根 | `cd D:\code` |
+
+规则：命令和参数之间必须有空格。`cd .` 正确，`cd.` 会报「无法识别」。
+
+### 二、PowerShell 与 Git Bash 对照
+
+| 操作 | PowerShell（提示符 PS） | Git Bash |
+| --- | --- | --- |
+| 当前在哪 | `pwd` | `pwd` |
+| 列出文件 | `dir` | `ls` |
+| 建目录 | `mkdir 名字` | `mkdir 名字` |
+| 复制文件 | `copy a.py b.py` | `cp a.py b.py` |
+| 移动 / 改名 | `move a.py b.py` | `mv a.py b.py` |
+| 删除文件 | `del a.py` | `rm a.py` |
+| 清屏 | `cls` | `clear` |
+| 路径分隔符 | 反斜杠 `\` | 正斜杠 `/` |
+| D 盘路径 | `D:\code` | `/d/code` |
+
+判断用哪种：提示符以 `PS` 开头就是 PowerShell。
+
+### 三、引号
+
+- 双引号 `"文本"`：里面的变量会被替换（PowerShell、Bash 都是）
+- 单引号 `'文本'`：原样输出，不替换
+- Python 里两者都表示字符串，我统一用双引号
+- f-string 里花括号是占位符：`f"我叫{name}"`
+
+### 四、重定向与管道（先认识，不用背）
+
+| 符号 | 作用 | 例子 |
+| --- | --- | --- |
+| `>` | 输出写入文件（覆盖） | `python hello.py > out.txt` |
+| `>>` | 输出追加到文件末尾 | `python hello.py >> out.txt` |
+| `\|` | 把左边结果交给右边 | `dir \| findstr py` |
+
+### 五、常见报错对照
+
+| 报错 | 含义 | 常见原因 |
+| --- | --- | --- |
+| CommandNotFoundException | PowerShell 找不到这个命令 | 拼错、少空格、把 Bash 语法写进了 PS |
+| No such file or directory | 文件不存在 | 路径错、没 cd 到正确目录 |
+| SyntaxError | 语法错误（运行前报） | 括号、引号、缩进不对 |
+| NameError | 名字未定义（运行时报） | 变量名拼错、引号误删 |
+| TypeError | 类型不匹配 | 字符串去加减、None 参与运算 |
+| ValueError | 值不合法 | `int("abc")` 这类转换失败 |
+
+### 六、Python 小语法备忘
+
+- `print()` 输出，`input()` 接收输入（**返回值永远是字符串**）
+- `int()` 转整数，`float()` 转小数，`str()` 转文本
+- `type(x)` 看类型，`len(x)` 看长度
+- `:.2f` 保留两位小数，只影响显示：`f"{total:.2f}"`
+- `#` 开头是注释，Python 不会执行
+
+## 第 1 天（11.28）：hello.py
+
+- 今天搞懂的：`f-string`、`type()`
+- 踩的坑：在 PowerShell 里用了 Git Bash 的路径写法 `/d/code`
+- 报错类型：`NameError` 是运行时才报，`SyntaxError` 是运行前就报
+
+## 第 2 天（11-29）：路径、输入与格式化
+
+**今天真正学到的**
+
+- 动文件前先 `pwd`，90% 的"找不到文件"是位置错了，不是文件没了
+- `.` 是当前目录，`..` 是上一级；命令和参数之间必须有空格（`cd .` 对，`cd.` 报错）
+- PowerShell 用 `\` 和 `dir/copy/move/del`，Git Bash 用 `/` 和 `ls/cp/mv/rm`，别混着写
+- `input()` 返回的**永远是字符串**，要算数必须先 `float()` 或 `int()`
+- `float("abc")` 会抛 `ValueError`，这是数据不合法，不是代码写错了
+- `:.2f` 只影响显示，不改变数值；`f"{x:.2f}"` 两位小数
+- `print(a, b)` 用逗号连接会自动加空格；想换行用两个 print 或 `\n`
+- Markdown：`#` 标题、`-` 列表、反引号包代码、三个反引号包代码块
+
+**明天要做**
+
+- 装 Git for Windows，确认 `git --version` 能跑
+- 注册 GitHub 账号
+- 把 tip.py 加上 `:.2f` 跑一遍三种输入
