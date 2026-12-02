@@ -115,4 +115,44 @@
 - `git config --global list` 少了 `--` → 报 `error: key does not contain a section: list`
 - `cd.` 少空格 → 报 `无法识别`
 - 结论：命令行只按字面执行，缺空格、缺 `--` 它不会帮你猜。**报错不可怕，静默失败才可怕**
+## 第 4 天（12-02）：远程仓库与嵌套循环
+
+**今天真正学到的**
+
+- 本地仓库和 GitHub 上的仓库是**两处独立存储**，它们不会自动同步
+- `origin` 是远程仓库的别名，用 `git remote add origin <地址>` 建立关联
+- 首次推送用 `git push -u origin main`，`-u` 把本地分支和远程分支绑定，此后直接 `git push`
+- `git status` 里的 **ahead / behind** 是判断“推没推上去”的关键
+- 真正推上去的判断依据：`git rev-parse HEAD` 和 `git rev-parse origin/main` 得到**同一个哈希**
+- Git 走 libcurl，**不读 Windows 系统代理**，要单独配 `http.proxy` / `https.proxy`
+- `Recv failure: Connection was reset` 是网络被阻断，不是命令写错
+- `.gitignore` 忽略的文件在 GitHub 上不存在，笔记里引用它会在网页上显示为裂图
+
+**今天的两条循环规则**
+
+- 嵌套循环：**外层管行，内层管列**；内层跑完一轮，外层才进入下一行
+- `print()` 默认末尾换行，`end="\t"` 可以改成不换行、加制表符
+- `print()` 不传参数就是输出一个换行，这是手动换行的标准写法
+- `range(a, b)` **左闭右开**，要 1 到 9 必须写 `range(1, 10)`
+- `f"{数值:2d}"` 占 2 字符宽、右对齐，让个位数和两位数对齐
+
+**命令补充**
+
+| 命令 | 作用 |
+| --- | --- |
+| `git remote -v` | 查看远程地址 |
+| `git branch -vv` | 查看本地分支与远程的对应关系 |
+| `git push` | 推送（已有绑定时） |
+| `git config --global --get http.proxy` | 查看当前代理 |
+
+**今天踩的坑**
+
+- `range(1, 9)` 少了 9，输出停在 8×8 —— 右边界要加一
+- 内层循环里直接 `print()` 导致 64 行竖排，需要用 `end` + 空 `print()` 控制换行
+- `push` 被 `Connection was reset` 拦下 —— 系统代理开着但 git 不知道
+
+**明天要做**
+
+- `while` 循环与计数器：写猜数字游戏（`random.randint` + `while` + `input`）
+- 复习：`if/elif` 判断顺序 + `while` 条件何时为假
 
