@@ -1,0 +1,32 @@
+import random
+
+
+def play():
+
+    answer = random.randint(1, 100)
+    guess = None
+    count = 0
+    while guess != answer:
+        guess = int(input("请输入一个1到100之间的整数:"))
+        count += 1
+        if guess < answer:
+            print("太小了，请再试一次。")
+        elif guess > answer:
+            print("太大了，请再试一次。")
+
+    print("恭喜你，猜对了！答案是:", answer)
+    return count
+
+
+if __name__ == "__main__":
+    while True:
+        times = play()
+        print("你总共猜了", times, "次。")
+        again = input("你想再玩一次吗？(y/n):").lower()
+        if again == "y":
+            continue
+        elif again == "n":
+            print("谢谢参与，再见！")
+            break
+        else:
+            print("请输入 'y' 或 'n'。")
