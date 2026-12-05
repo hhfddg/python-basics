@@ -19,14 +19,18 @@ def play():
 
 
 if __name__ == "__main__":
+    history = []
     while True:
         times = play()
         print("你总共猜了", times, "次。")
+        history.append(times)
         again = input("你想再玩一次吗？(y/n):").lower()
         if again == "y":
             continue
         elif again == "n":
             print("谢谢参与，再见！")
+            print(f"共{len(history)}局，历史记录：{history}")
+            avg = sum(history) / len(history)
+            print(f"平均 {avg:.1f} 次，最好 {min(history)} 次")
+            
             break
-        else:
-            print("请输入 'y' 或 'n'。")
