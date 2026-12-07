@@ -260,3 +260,36 @@
 
 - 字典：`{"名字": 分数}` 这种成对数据
 - 为什么有了列表还要字典（按键取值 vs 按下标取值）
+## 第 8 天（12-06）：字典
+
+**今天真正学到的**
+
+- 字典是"键值对"：`{"小明": 85, "小红": 92}`，花括号、成对出现
+- 按键取值：`grades["小红"]` —— 不用下标，用名字
+- 键不存在时 `grades["小强"]` 报 `KeyError: '小强'`（注意不是 `IndexError`，那个是列表越界）
+- 安全取值：`grades.get("小强")` 返回 `None`，`grades.get("小强", 0)` 返回默认值
+- 新增和修改是同一个写法：`grades["小强"] = 66`
+- 判断键在不在：`"小明" in grades`
+- `for name in grades:` 拿到的**是键不是值**；要键值一起用 `grades.items()`
+- `pop(键)` 删掉并返回被删的值
+- `len` 数键值对个数；`sum(grades.values()) / len(grades)` 算平均
+- `max(grades)` 拿到的是**最大键**（按字符串比），要按值比得写 `max(grades, key=grades.get)`
+- 排序要成对：`sorted(grades.items(), key=lambda kv: kv[1], reverse=True)`
+  - `lambda kv: kv[1]` 意思是"给一个 (名字, 分数) 对，只要第二个元素"，所以按分数排
+- `values()` / `keys()` / `items()` 是字典的三个视图，`items()` 才能同时拿键和值
+
+**踩的坑**
+
+- f-string 里变量必须用 `{}` 包起来：`f"最高分:{students_max}"` 是对的，`f"最高分:students_max"` 会把变量名当文字打出来
+- 这类错误不报错、不崩溃，只是输出错——必须逐行看输出验证
+
+**命令补充**
+
+| 命令 | 作用 |
+| --- | --- |
+| `git status --short` | 只看改动行数的简版状态 |
+
+**明天要做**
+
+- 函数收尾：把 `scores.py` 的三个功能包成函数
+- 错误处理 `try/except`：输入非数字时不崩溃
