@@ -293,3 +293,65 @@
 
 - 函数收尾：把 `scores.py` 的三个功能包成函数
 - 错误处理 `try/except`：输入非数字时不崩溃
+---
+
+## 第 9 天（12-07）：try/except 与输入容错
+
+**今天搞懂的**
+
+- 异常（exception）：运行时出错会抛出异常对象，没人接就崩，并打印 Traceback
+- Traceback 从上往下读：上面是调用链，**最后一行才是错误类型和信息**
+- `int("abc")` 抛 `ValueError`；`10 / 0` 抛 `ZeroDivisionError`。两种异常不是一回事，不能互相替代
+- `try` 里只放**会出错的那一行**，圈得越小越好，`print` 之类放外面
+- 多个 `except` **从上往下匹配**，第一个匹配上就执行，后面的跳过
+- `else` 只在 try 没出错时执行；`finally` 无论成败都执行
+
+**执行时机**
+
+| 情况 | except | else | finally |
+| --- | --- | --- | --- |
+| try 正常结束 | 跳过 | 执行 | 执行 |
+| try 抛异常并被捕获 | 执行 | 跳过 | 执行 |
+| 异常没被捕获 | — | 跳过 | 执行，然后程序崩 |
+
+**输入容错的标准写法**
+
+```python
+while True:
+    raw = input("请输入 1-100 的整数（q 退出）：")
+    if raw == "q":
+        break
+    try:
+        guess = int(raw)
+    except ValueError:
+        print("这不是整数，请重新输入")
+        continue
+    if guess < 1 or guess > 100:
+        print("请输入 1 到 100 之间的数")
+        continue
+    count += 1        # 计数必须放在校验之后
+```
+
+- `continue` 直接回到循环开头，后面的行不执行
+- 先用 `raw` 接字符串再单独 `int()`，比一行 `int(input())` 好在出错时能定位
+- 计数、统计这类副作用，都要放在「校验通过」之后，否则非法输入也被算进去
+
+**异常速查**
+
+| 异常 | 什么时候出现 |
+| --- | --- |
+| `ValueError` | 类型对、值不对，如 `int("abc")` |
+| `ZeroDivisionError` | 除以 0 |
+| `TypeError` | 类型不对，如 `"1" + 1` |
+| `NameError` | 用了没定义的名字，运行到那行才报 |
+| `IndexError` | 列表下标越界 |
+| `KeyError` | 字典的键不存在 |
+| `IndentationError` | 缩进不一致，属于 `SyntaxError` 家族，一行都不执行就报 |
+
+**踩的坑**
+
+- 四段 try/except 全注释掉 = 一行都没跑过。`else`/`finally` 的执行时机光读代码记不住，必须真跑
+- 同一个 try 块里两行缩进一个 3 空格、一个 2 空格 → `IndentationError: unindent does not match any outer indentation level`
+- 开 VS Code「渲染空白字符」能一眼看出缩进对不齐
+- 测随机答案：临时把 `random.randint(1, 100)` 换成 `answer = 50`，测完删掉
+- `Ctrl+P` 按文件名跳转，比在文件树里翻快

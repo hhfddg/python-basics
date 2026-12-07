@@ -7,7 +7,15 @@ def play():
     guess = None
     count = 0
     while guess != answer:
-        guess = int(input("请输入一个1到100之间的整数:"))
+        raw = input("请输入一个1到100之间的整数:")
+        try:
+            guess = int(raw)
+        except ValueError:
+            print("这不是整数，请重新输入")
+            continue
+        if guess < 1 or guess > 100:
+            print("请输入 1 到 100 之间的数")
+            continue
         count += 1
         if guess < answer:
             print("太小了，请再试一次。")
