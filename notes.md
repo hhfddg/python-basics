@@ -355,3 +355,58 @@ while True:
 - 开 VS Code「渲染空白字符」能一眼看出缩进对不齐
 - 测随机答案：临时把 `random.randint(1, 100)` 换成 `answer = 50`，测完删掉
 - `Ctrl+P` 按文件名跳转，比在文件树里翻快
+---
+
+## 第 10 天（12-08）：字符串方法与 README
+
+**今天搞懂的**
+
+- 字符串方法都是 `s.方法名()` 的形式，返回新字符串，**原字符串不变**（字符串不可变）
+- 方法可以连着点：`s.strip().lower()`，前一个的返回值接着调下一个
+- `strip()` 去两端空白，中间的不动；`replace()` 只管替换，不管空白
+- `split(分隔符)` 把字符串切成列表，**不会顺手去掉元素两边的空格**
+- `join` 是**分隔符**的方法，不是列表的方法：`"-".join(["a","b"])` → `a-b`
+- `startswith()` / `endswith()` 返回 `True` / `False`，判断用
+- `in` 判断子串是否存在：`"World" in s` → `True`
+
+**今天跑的 strings.py**
+
+```python
+s = "  Hello, World  "
+print(s.strip())                        # Hello, World
+print(s.strip().lower())                # hello, world
+print(s.replace("World", "Python"))     #   Hello, Python
+print(s.strip().split(","))             # ['Hello', ' World']
+print("-".join(["a", "b", "c"]))        # a-b-c
+print(s.strip().startswith("Hello"))    # True
+```
+
+注意第 4 条输出里 `' World'` 前面那个空格——`split(",")` 只按逗号切，不负责清理。
+
+**README 是什么**
+
+- 仓库根目录下的 `README.md` 会被 GitHub **自动渲染在仓库首页**，是别人点进来的第一屏
+- 文件名必须全大写 `README.md`；写成 `Readme.md` 大多数情况也能识别，但 `README.md.txt` 一定不行
+- 内容只回答四个问题：这是什么、有哪些文件、怎么运行、现在学到哪了
+
+**Markdown 表格三条规矩**
+
+- 表格**前后各留一个空行**，否则不渲染成表格，会显示成一堆竖线
+- 第二行必须是分隔行：`| --- | --- |`
+- 链接用相对路径 `[notes.md](notes.md)`，不能写 `D:\code\...`（别人机器上没有这个盘）
+
+**踩的坑**
+
+- 以为 `split(",")` 会顺便去空格，实际不会；要么 `split(", ")`，要么对每个元素 `strip()`
+- `join` 的写法容易记反：是 `分隔符.join(列表)`，不是 `列表.join(分隔符)`
+- Windows 默认隐藏扩展名，存 `README.md` 时可能变成 `README.md.txt`，保存后要在资源管理器里核对一次
+- 表格写对了但首页不渲染，八成是表格前后少了空行
+
+**今天产出**
+
+- `strings.py`：6 个字符串方法各跑一次
+- `README.md`：仓库首页说明，13 个脚本清单 + 学习进度表
+
+**明天要做**
+
+- 第 11 天：待定，明天告诉你
