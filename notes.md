@@ -407,6 +407,72 @@ print(s.strip().startswith("Hello"))    # True
 - `strings.py`：6 个字符串方法各跑一次
 - `README.md`：仓库首页说明，13 个脚本清单 + 学习进度表
 
-**明天要做**
+---
 
-- 第 11 天：待定，明天告诉你
+## 第 11 天（12-09）：文件读写
+
+**今天搞懂的**
+
+- 变量只在一次运行里活着，想留住数据就要写进文件
+- `open(路径, 模式, encoding="utf-8")` 三个参数：位置、读写方式、编码
+- `with open(...) as f:` 自动关闭文件，程序中途抛异常也会关；手写 `f.close()` 常常漏
+- 读有三种：`read()` 全拿、`readlines()` 拿列表、`for line in f` 逐行
+- 写有两种：`"w"` 覆盖（会清空）、`"a"` 追加（接着末尾写）
+- 读出来的行**都带 `\n`**，解析前要 `.strip()`
+- `encoding="utf-8"` 在 Windows 上必须写，本机 Python 默认是 `cp936`（GBK）
+- 相对路径按**当前工作目录**算，跟脚本放在哪无关
+
+**模式对照**
+
+| 模式 | 作用 | 文件不存在时 | 原有内容 |
+| --- | --- | --- | --- |
+| `r` | 读 | 报 `FileNotFoundError` | 保留 |
+| `w` | 写 | 自动创建 | **清空** |
+| `a` | 追加 | 自动创建 | 保留，写在末尾 |
+| `r+` | 读写 | 报 `FileNotFoundError` | 保留 |
+
+**三种读法**
+
+| 写法 | 返回什么 | 什么时候用 |
+| --- | --- | --- |
+| `f.read()` | 一个长字符串 | 小文件，想整体处理 |
+| `f.readlines()` | 列表，每个元素一行（带 `\n`） | 想按行索引、排序 |
+| `for line in f:` | 一次一行字符串 | 大文件，不占内存 |
+
+**输入 / 程序 / 输出 分离**
+
+```python
+scores = {}
+with open("data.txt", encoding="utf-8") as f:
+    for line in f:
+        name, score = line.strip().split(",")
+        scores[name] = int(score)
+
+avg = sum(scores.values()) / len(scores)
+best = max(scores, key=scores.get)
+ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
+
+lines = [f"平均分: {avg:.1f}", f"最高分: {best} ({scores[best]})", "排名:"]
+for i, (name, score) in enumerate(ranked, start=1):
+    lines.append(f"{i}. {name} {score}")
+text = "\n".join(lines)
+print(text)
+with open("report.txt", "w", encoding="utf-8") as f:
+    f.write(text)
+```
+
+数据在文件里、规则在代码里，换一份名单不用改代码。
+
+**踩的坑**
+
+- 在 `C:\Users\hp\AppData\Local\Programs\Microsoft VS Code` 目录下跑脚本，`demo.txt` 就生成在那儿了。`open("demo.txt")` 的基准是**终端当前目录**，不是脚本所在目录
+- 不写 `encoding` 时中文可能乱码或抛 `UnicodeDecodeError`，本机默认编码 `cp936`
+- `"w"` 写在已有文件上会立刻清空，误用会丢数据
+- `readlines()` 的结果带 `\n`，不 `strip()` 会把换行带进值里
+- `enumerate(ranked, start=1)` 不加 `start` 就从 0 编号
+
+**今天产出**
+
+- `files.py`：四种 `open()` 模式各跑一遍
+- `data.txt` → `report.py` → `report.txt`：读名单、算平均与最高、排序写报告
+- `demo.txt` 是练手产物，已删除，不提交
