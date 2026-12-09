@@ -21,6 +21,8 @@
 | [errors.py](errors.py) | 四段异常演示 | try / except / else / finally |
 | [play.py](play.py) | 猜数字完整版 | 函数 + 循环 + 输入容错 |
 | [strings.py](strings.py) | 字符串方法 | strip、split、join、replace |
+| [files.py](files.py) | 文件读写四种模式 | open、with、encoding |
+| [report.py](report.py) | 读名单算成绩报告 | 读文件、字典统计、写文件 |
 
 ## 怎么运行
 
@@ -31,6 +33,7 @@ python hello.py
 ```
 
 `guess.py`、`play.py` 是交互式的，运行后按提示输入数字；`play.py` 输 `n` 结束并打印历史成绩。
+`python report.py` 会读 `data.txt`，把结果打印到屏幕并写入 `report.txt`。
 
 ## 学习进度
 
@@ -46,6 +49,7 @@ python hello.py
 | 第 8 天 | 字典 | dicts.py、scores.py |
 | 第 9 天 | try/except、输入容错 | errors.py、play.py |
 | 第 10 天 | 字符串方法、README | strings.py |
+| 第 11 天 | 文件读写、成绩报告 | files.py、report.py |
 
 ## 环境
 
